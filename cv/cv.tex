@@ -36,9 +36,15 @@
 % \usepackage[sfdefault]{FiraSans}
 % \usepackage[sfdefault]{roboto}
 % \usepackage[sfdefault]{noto-sans}
+% Overleaf builds from the repository root; the standalone source sits next to fonts/.
+\IfFileExists{./cv/fonts/SourceSans3-Regular.otf}{\def\cvfontpath{cv/fonts/}}{\def\cvfontpath{fonts/}}
+\ifLuaTeX
+  % LuaTeX caches font paths across builds started in different directories.
+  \edef\cvfontpath{\directlua{tex.sprint(-2, lfs.currentdir())}/\cvfontpath}
+\fi
 % Keep word boundaries visible to text extractors that infer spaces from glyph positions.
-\setmainfont{SourceSans3-Regular.otf}[Path=fonts/,BoldFont=SourceSans3-Bold.otf,ItalicFont=SourceSans3-It.otf,BoldItalicFont=SourceSans3-BoldIt.otf,Ligatures=TeX,WordSpace=1.32]
-\setsansfont{SourceSans3-Regular.otf}[Path=fonts/,BoldFont=SourceSans3-Bold.otf,ItalicFont=SourceSans3-It.otf,BoldItalicFont=SourceSans3-BoldIt.otf,Ligatures=TeX,WordSpace=1.32]
+\setmainfont{SourceSans3-Regular.otf}[Path=\cvfontpath,BoldFont=SourceSans3-Bold.otf,ItalicFont=SourceSans3-It.otf,BoldItalicFont=SourceSans3-BoldIt.otf,Ligatures=TeX,WordSpace=1.32]
+\setsansfont{SourceSans3-Regular.otf}[Path=\cvfontpath,BoldFont=SourceSans3-Bold.otf,ItalicFont=SourceSans3-It.otf,BoldItalicFont=SourceSans3-BoldIt.otf,Ligatures=TeX,WordSpace=1.32]
 
 % serif
 % \usepackage{CormorantGaramond}
